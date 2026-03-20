@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<head>
+    <title>job matcher</title>
+    <style>
+        body{font-family: Arial, Helvetica, sans-serif;max-width: 600px;margin: 50px auto;padding: 20px;
+        }
+        input,button{padding: 10px;font-size: 16px;}
+        input{width: 70%;}
+        button{width: 25%;}
+    </style>
+</head>
+<body>
+    <h1>Find Your Job Match</h1>
+    <form method="POST" action="/search">
+        <input type="text" name="skills" placeholder="python,sql,excel" required>
+        <button type="submit">Find Jobs</button>
+    </form>
+</body>
+</html>

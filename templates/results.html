@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Results</title>
+    <style>
+        body{font-family: Arial, Helvetica, sans-serif;max-width: 800px; margin: 50px auto; padding: 20px;}
+        .job-card{border: 1px solid #ddd;padding: 15px; margin: 10px 0;border-radius: 5px;}
+        .match-badge{background: green;color: white;padding: 3px 8px; border-radius: 20px; font-size: 12px; display: inline-block;}
+        a {color: blue; text-decoration: none;}
+        .back-link {display: inline-block; margin-bottom: 20px;}
+    </style>
+</head>
+<body>
+    <h1>Results For: "{{ skills }}"</h1>
+    <a href="/" class="back-link">← Back</a>
+
+    {% if jobs %}
+        {% for job in jobs %}
+        <div class="job-card">
+            <h3>{{ job.title }}</h3>
+            <p>Skills: {{ job.required_skills }}</p>
+            <span class="match-badge">{{ job.match_count }} skill matched</span>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No jobs found. Try different skills!</p>
+    {% endif %}
+</body>
+</html>
