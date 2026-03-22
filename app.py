@@ -1,9 +1,10 @@
 from flask import Flask, render_template,request
+from fuzzywuzzy import fuzz
 app = Flask(__name__)
 JOBS = [
     {'title':'Python Developer','skills':'python,django,flask'},
     {'title':'Data Analyst','skills':'python,sql,excel'},
-    {'title':'Web Designer','skills':'html,css,javascript'},
+    {'title':'Web Designer','skills':'htmls,css,javascript'},
     {'title':'Accountant','skills':'excel,accounting,quickbooks'},
 
 ]
@@ -20,7 +21,7 @@ def search():
         job_skills = job['skills'].lower()
         match_count=0
         for skill in user_skill_list:
-            if skill in job_skills:
+            if fuzz.ratio(skill, job_skills)>85:
                 match_count +=1
             
         if match_count> 0:
